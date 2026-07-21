@@ -1,8 +1,8 @@
-import { Button, StyleSheet, Text, TextInput, View } from 'react-native'
+import { Alert, Button, StyleSheet, Text, TextInput, View } from 'react-native'
 import React, { useState } from 'react'
 import { estiloGlobal } from '../styles/EstilosGlobal'
 import { auth } from '../firebase/config'
-import { signInWithEmailAndPassword } from 'firebase/auth'
+import { sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth'
 
 export default function LoginScreen({ navigation }: any) {
 
@@ -10,7 +10,7 @@ export default function LoginScreen({ navigation }: any) {
     const [contrasenia, setcontrasenia] = useState("")
 
 
-    function login (){
+    function login() {
         signInWithEmailAndPassword(auth, correo, contrasenia)
             .then((userCredential) => {
                 // Signed in 
@@ -22,12 +22,41 @@ export default function LoginScreen({ navigation }: any) {
             .catch((error) => {
                 const errorCode = error.code;
                 const errorMessage = error.message;
-                console.log(errorCode);
+                //console.log(errorCode);
+
+                Alert.alert(errorCode, errorMessage)
+
+                if (errorCode == "auth/invalid-email") {
+                    Alert.alert("Correo inválido", "Verificar el campo de correo")
+                }
+                else if (errorCode == "auth/invalid-passworrd") {
+                    Alert.alert("Contraseña incorrecta", "Verificar el campo de contraseña")
+                }
+
+                else {
+                    Alert.alert("Error", "Verificar credenciales")
+                }
+
             });
-        }
+    }
+
+    function restablecerContrasenia() {
+        sendPasswordResetEmail(auth, correo)
+            .then(() => {
+                // Password reset email sent!
+                // ..
+
+                Alert.alert("Mensaje", "Se envió un mensaje a su correo")
+            })
+            .catch((error) => {
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                // ..
+            });
+    }
 
     return (
-        <View style={estiloGlobal.contenedor}>
+        <View>
             <Text style={estiloGlobal.titulo}>Login</Text>
 
             <TextInput
@@ -46,6 +75,8 @@ export default function LoginScreen({ navigation }: any) {
             <Text
                 onPress={() => navigation.navigate("Registro")}
             >Registrate aqui</Text>
+
+            <Button title='Olvidaste la constraseña?' onPress={restablecerContrasenia} />
 
             <TextInput
 

@@ -1,0 +1,24 @@
+{
+    "_redirectEventId": undefined,
+    "apiKey": "AIzaSyD8eAn6_NlGj2nWkFk6RSDK0EfgZYx_C1Y",
+    "appName": "[DEFAULT]",
+    "createdAt": "1784553245212",
+    "displayName": undefined,
+    "email": "narukami@yopmail.com",
+    "emailVerified": false,
+    "isAnonymous": false,
+    "lastLoginAt": "1784637876566",
+    "phoneNumber": undefined,
+    "photoURL": undefined,
+    "providerData": [
+        [Object
+        ]
+    ],
+    "stsTokenManager": {
+        "accessToken": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImIyNDg2Mzc0OTVjYjM4N2U0OWViNmRlMThkZjk5N2VlOGU1YWUyOTciLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vYXBwLTA2LTE5YjBlIiwiYXVkIjoiYXBwLTA2LTE5YjBlIiwiYXV0aF90aW1lIjoxNzg0NjM3ODc2LCJ1c2VyX2lkIjoibGY5ZWduWG1UWU9NbWJ1Y3FVS25HVUVVMVR4MiIsInN1YiI6ImxmOWVnblhtVFlPTW1idWNxVUtuR1VFVTFUeDIiLCJpYXQiOjE3ODQ2Mzc4NzYsImV4cCI6MTc4NDY0MTQ3NiwiZW1haWwiOiJuYXJ1a2FtaUB5b3BtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJlbWFpbCI6WyJuYXJ1a2FtaUB5b3BtYWlsLmNvbSJdfSwic2lnbl9pbl9wcm92aWRlciI6InBhc3N3b3JkIn19.scnAO5Z_bBEv4_OyVzDGM2R0KsL5KUoYbYF7487DuTuabFQkPedJMEdypZdMR9Aa8H6dC8RNCihTx16G6zY-cZ1pTzC_u1IDsA8lVL4hMlT1xnhdi79YT1Xjs2DcjYeVanktK5vjhAc9cPKRFh0F3B1fxC6ZCXbZqsvJJ63awsQ0hfbu4XQYdvnCZIit7YKSZpPpdGqDXYqE1f0o4SGfA14zcyjjEel0uTEiv2YajOrn5s6-xEIwjOH_bFTH_dj3k-sEgXHbvBXXPIuTgsD8eg6Z_F62BSKx8XcBK0ubm1jLqrPaffNwV5a4wHXfcV98vEgc2rijfHOJNg1Nc5yRVw",
+        "expirationTime": 1784641476678,
+        "refreshToken": "AMf-vBy0dF1CiStCVMSiP3ghSk6cUwlnlp306oc1SorXRcuCaFYrsVYtGDb69fLbcJrqeCepzn3HKabrfKSqSC7wNSsSXaO_4lf1xQB3Q8i0meYeoI0cL7tqPa2q2e9dv6hmZftrEPjGZoyodI0hDHv_us7RD8QUjSDw0fVH1b0nCdxqaacLilQmTWcjcH2nSUuRfN5oOTX-pmxzdHg9hU0ZFtSneuy_rg"
+    },
+    "tenantId": undefined,
+    "uid": "lf9egnXmTYOMmbucqUKnGUEU1Tx2"
+}
