@@ -5,7 +5,7 @@ import { createUserWithEmailAndPassword } from 'firebase/auth'
 import { auth, db } from '../firebase/config'
 import { ref, set } from 'firebase/database'
 
-export default function RegistroScreen() {
+export default function RegistroScreen({ navigation }: any) {
 
     const [correo, setcorreo] = useState("")
     const [contrasenia, setcontrasenia] = useState("")
@@ -15,28 +15,21 @@ export default function RegistroScreen() {
     function registro() {
         createUserWithEmailAndPassword(auth, correo, contrasenia)
             .then((userCredential) => {
-                // Signed up 
                 const user = userCredential.user;
-
-                guardarUsuario( user.uid)
+                guardarUsuario(user.uid);
                 
-                navigation.navigate("Login")
-
-                //console.log(user.uid);
-                // ...
+                Alert.alert("Éxito", "Usuario registrado ", [
+                    { text: "OK", onPress: () => navigation.navigate("Login") }
+                ]);
             })
             .catch((error) => {
                 const errorCode = error.code;
                 const errorMessage = error.message;
-
-                Alert.alert(errorCode, errorMessage)
-                // ..
+                Alert.alert("Error de Registro", errorMessage);
             });
     }
 
-
-    function guardarUsuario( uid : string) {
-
+    function guardarUsuario(uid: string) {
         set(ref(db, 'usuarios/' + uid), {
             correo: correo,
             edad: edad,
@@ -52,32 +45,31 @@ export default function RegistroScreen() {
                 placeholder='Ingresa correo'
                 style={estiloGlobal.input}
                 onChangeText={setcorreo}
+                value={correo}
             />
 
             <TextInput
                 placeholder='Ingresar edad'
                 style={estiloGlobal.input}
-                onChangeText={(texto) => setedad(+ texto)}
+                keyboardType='numeric'
+                onChangeText={(texto) => setedad(+texto)}
             />
 
             <TextInput
                 placeholder='Ingresar nick'
                 style={estiloGlobal.input}
                 onChangeText={setnick}
+                value={nick}
             />
 
             <TextInput
                 placeholder='Ingresa contrasenia'
                 style={estiloGlobal.input}
                 onChangeText={setcontrasenia}
+                value={contrasenia}
             />
 
-            <Button title='REGISTRO' onPress={registro}></Button>
-
-
-            <TextInput
-
-            />
+            <Button title='REGISTRO' onPress={registro} />
         </View>
     )
 }

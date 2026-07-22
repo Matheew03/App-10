@@ -50,8 +50,16 @@ export default function LoginScreen({ navigation }: any) {
             })
             .catch((error) => {
                 const errorCode = error.code;
-                const errorMessage = error.message;
-                // ..
+
+                if (errorCode == "auth/invalid-email") {
+                    Alert.alert("Correo inválido", "Verificar el campo de correo");
+                }
+                else if (errorCode == "auth/invalid-credential" || errorCode == "auth/wrong-password" || errorCode == "auth/user-not-found") {
+                    Alert.alert("Error de acceso", "Correo o contraseña incorrectos");
+                }
+                else {
+                    Alert.alert("Error", "Verifica tus credenciales");
+                }
             });
     }
 
